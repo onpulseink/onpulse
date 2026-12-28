@@ -1,529 +1,451 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f0e12">
-<title>Onpulse: 480 sculptures moved by Ink blocks</title>
-<meta name="description" content="Onpulse is a set of 480 digital sculptures that ripple with the gas used in the latest Ink block.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Onpulse">
-<meta property="og:title" content="Onpulse: 480 sculptures moved by Ink blocks">
-<meta property="og:description" content="Digital sculptures that ripple with the gas used in the latest Ink block. Independent project, not affiliated with Ink.">
-<meta property="og:url" content="https://onpulse.ink/">
-<meta property="og:image" content="https://onpulse.ink/preview.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A dark violet ink sculpture beside the words Watch Ink move.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@Onpulseink">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1a15 15 0 1 1 0 30a15 15 0 1 1 0-30Z' fill='%239d6cff'/%3E%3Cpath d='M4 19H7.5C11 19 10.5 7 14 7C18 7 15.5 25 19.5 25C23 25 21.5 15 25 15H28' transform='translate(4.6 4.6) scale(.71)' fill='none' stroke='%23ffffff' stroke-width='5.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--ink:#0f0e12;--violet:#ae86ff;--paper:#f7f5fa;--mist:#bdb2d6}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--ink)}
-body{margin:0;color:var(--paper);font:500 17px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-canvas{position:fixed;inset:0 0 auto;width:100%;height:100vh;height:100lvh;display:block;pointer-events:none}
-#bg{z-index:0;background:linear-gradient(#6d3be0,#24123f)}#art{z-index:2}
-:root{--face:Unbounded}
-h1,h2,h3,.brand{font-family:var(--face),"Segoe UI",sans-serif;font-weight:700;letter-spacing:-.05em;line-height:1;margin:0}
-p{margin:0}a,button{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-[hidden]{display:none!important}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f0e12" />
+    <title>Onpulse: 480 sculptures moved by Ink blocks</title>
+    <meta
+      name="description"
+      content="Onpulse is a set of 480 digital sculptures that ripple with the gas used in the latest Ink block."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Onpulse" />
+    <meta property="og:title" content="Onpulse: 480 sculptures moved by Ink blocks" />
+    <meta
+      property="og:description"
+      content="Digital sculptures that ripple with the gas used in the latest Ink block. Independent project, not affiliated with Ink."
+    />
+    <meta property="og:url" content="https://onpulse.ink/" />
+    <meta property="og:image" content="https://onpulse.ink/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A dark violet ink sculpture beside the words Watch Ink move."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Onpulseink" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1a15 15 0 1 1 0 30a15 15 0 1 1 0-30Z' fill='%239d6cff'/%3E%3Cpath d='M4 19H7.5C11 19 10.5 7 14 7C18 7 15.5 25 19.5 25C23 25 21.5 15 25 15H28' transform='translate(4.6 4.6) scale(.71)' fill='none' stroke='%23ffffff' stroke-width='5.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        document.documentElement.classList.add('intro');
+        window.introWait = setTimeout(
+          () => document.documentElement.classList.remove('intro'),
+          6000,
+        );
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <canvas id="art" aria-hidden="true"></canvas>
 
-header{position:fixed;z-index:5;inset:0 0 auto;padding:20px max(4vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--paper);transition:opacity .35s,visibility .35s}
-.end header{opacity:0;visibility:hidden}
-.solid header{opacity:1;visibility:visible;background:var(--ink);padding-block:10px}
-.brand{display:flex;align-items:center;gap:9px;font-size:21px;letter-spacing:-.035em;text-decoration:none;min-height:44px;padding:0}
-.brand svg{width:38px;height:38px;flex:none}
-.side{display:flex;align-items:center;gap:26px}
-.nav{min-height:44px;padding:0;font-size:16px;font-weight:600}
-footer nav{display:flex;flex-wrap:wrap;gap:0 22px}footer nav button{min-height:44px;padding:0;color:var(--paper)}
-.acts{display:flex;gap:10px;margin-top:16px;pointer-events:auto}.acts button{min-height:44px;padding:0 18px;border:1.5px solid #ffffff52;border-radius:22px;font-size:15px;font-weight:600;transition:background .25s}
-#live{min-height:44px;text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:9px}
-#live i{width:9px;height:9px;border-radius:50%;background:#fff}
-#live.tick i{animation:tick .9s ease-out}
-@keyframes tick{0%{box-shadow:0 0 0 0 #fffc}100%{box-shadow:0 0 0 13px #fff0}}
-#social{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:#14101f}
-.fx{display:flex;align-items:center;gap:9px;min-height:44px;color:var(--paper);font-weight:600;text-decoration:none}#sheet .fx{min-height:50px;padding:0 16px;font-size:18px;border-radius:14px}#sheet .fx:active{background:#ffffff1f}
+    <header>
+      <button class="brand" id="home" aria-label="Onpulse, back to top">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 1a15 15 0 1 1 0 30a15 15 0 1 1 0-30Z" fill="#9d6cff" />
+          <path
+            d="M4 19H7.5C11 19 10.5 7 14 7C18 7 15.5 25 19.5 25C23 25 21.5 15 25 15H28"
+            transform="translate(4.6 4.6) scale(.71)"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="5.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >Onpulse
+      </button>
+      <div class="side">
+        <button class="nav" data-to="tour">Collection</button
+        ><button class="nav" data-to="why">How it works</button
+        ><button class="nav" data-to="blocks">Blocks</button
+        ><button class="nav" data-to="faq">Questions</button
+        ><a
+          id="live"
+          target="_blank"
+          rel="noopener"
+          title="Open this block in the Ink explorer"
+          hidden
+          ><i></i><span><span class="word">Block </span><span id="block"></span></span></a
+        ><a
+          id="code"
+          class="round"
+          href="https://github.com/onpulseink/onpulse"
+          target="_blank"
+          rel="noopener"
+          aria-label="Onpulse on GitHub"
+          title="Source code on GitHub"
+          ><svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"
+            /></svg></a
+        ><a
+          id="social"
+          class="round"
+          href="https://x.com/onpulseink"
+          target="_blank"
+          rel="noopener"
+          aria-label="Follow Onpulse on X"
+          title="Follow on X"
+          ><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+            /></svg></a
+        ><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="sheet">
+          <svg
+            viewBox="0 0 24 24"
+            width="26"
+            height="26"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <nav id="sheet" aria-label="Page sections" hidden>
+      <button data-to="tour">Collection</button><button data-to="why">How it works</button
+      ><button data-to="blocks">Blocks</button><button data-to="six">Families</button
+      ><button data-to="status">Status</button><button data-to="faq">Questions</button
+      ><a class="fx" href="https://x.com/onpulseink" target="_blank" rel="noopener"
+        ><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path
+            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+          /></svg
+        >Follow on X</a
+      ><a class="fx" href="https://github.com/onpulseink/onpulse" target="_blank" rel="noopener"
+        ><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"
+          /></svg
+        >GitHub</a
+      >
+    </nav>
 
-#top{position:relative;z-index:3;height:100vh;height:100svh;min-height:540px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:96px max(4vw,20px) 44px}
-#top h1{flex:1 1 auto;font-size:clamp(44px,7vw,132px);max-width:10.8em;text-wrap:balance;line-height:1.02}
-#top h1 span{display:inline-block;white-space:nowrap}#top h1 i{display:inline-block;font-style:normal;animation:toss 1.1s calc(var(--i)*28ms) cubic-bezier(.16,1,.3,1) backwards}
-@keyframes toss{from{transform:translateY(.6em);opacity:0}}@keyframes toss2{from{transform:translateY(.6em);opacity:0}}
-@keyframes rise{from{transform:translateY(40px);opacity:0}}
-.pitch{flex:0 0 clamp(290px,26vw,400px);font-size:clamp(17px,1.35vw,20px);animation:rise 1.2s .45s cubic-bezier(.16,1,.3,1) backwards}
-.pitch .btn{margin-top:22px}
-#why{position:relative;z-index:3;min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;justify-content:center;padding:90px max(4vw,20px)}
-#why h2{font-size:clamp(36px,5.4vw,88px);max-width:11em;text-wrap:balance}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:9vh}
-.facts h3{margin:0 0 12px;font-size:clamp(21px,1.9vw,29px);line-height:1.15;letter-spacing:-.035em}
-.facts p{color:#d3cae8;max-width:36ch}
-footer{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 30px;padding:26px max(4vw,20px) 34px;color:var(--mist);font-size:15px}
-footer .brand{color:var(--paper)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:26px;font-weight:600;text-decoration:none;white-space:nowrap;background:var(--paper);color:var(--ink);transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s}
-.btn:active{transform:scale(.97)}
-.fall{height:80vh}
+    <main>
+      <section id="top">
+        <h1>Watch Ink move.</h1>
+        <div class="pitch">
+          <p>
+            Onpulse is a set of 480 digital sculptures. They read the gas used in the latest Ink
+            block and ripple with it. Release date to be announced.
+          </p>
+          <button class="btn" id="enter">Browse all 480</button>
+        </div>
+      </section>
+      <div class="fall" aria-hidden="true"></div>
+      <div id="tour">
+        <section id="room" aria-label="Explore the collection">
+          <div id="label">
+            <h2 id="name"></h2>
+            <p id="note"></p>
+            <div class="acts">
+              <button id="save">Save image</button><button id="copy">Copy link</button>
+            </div>
+          </div>
+          <nav id="kinds" aria-label="Ink families"></nav>
+          <div id="bar">
+            <label for="no"
+              ><span>Scroll, or drag to a number</span
+              ><input
+                id="no"
+                type="range"
+                min="1"
+                max="480"
+                value="1"
+                aria-label="Sculpture number" /></label
+            ><button class="btn" id="any">Random</button>
+          </div>
+        </section>
+      </div>
+      <section id="why">
+        <h2>How Onpulse works</h2>
+        <div class="facts">
+          <div>
+            <h3>It reads the chain</h3>
+            <p>
+              Every four seconds the page asks a public Ink node for the latest block and compares
+              its gas with recent blocks. More gas than usual means a bigger ripple.
+            </p>
+          </div>
+          <div>
+            <h3>Numbers set the shape</h3>
+            <p>
+              There are six families with 80 numbers each. The number decides the thickness, spacing
+              and twist, so 281 has the same proportions every time you open it.
+            </p>
+          </div>
+          <div>
+            <h3>It runs in your browser</h3>
+            <p>
+              Your graphics card draws the sculpture with WebGL. You don't need a wallet, and there
+              is nothing to install.
+            </p>
+          </div>
+        </div>
+      </section>
 
-#tour{height:480vh}
-.intro,.intro body,.intro #bg{background:#f7f5fa}
-.intro header,.intro #top>*,.intro #room{opacity:0;animation:none}.intro #top h1 i{animation:none}
-#room{transition:opacity .6s}
-#home path{transition:fill .35s,stroke .35s}.violet #home path:first-child{fill:#fff}.violet #home path:last-child{stroke:#6a2be8}
-@media(max-width:430px){#live .word,#social{display:none}}
-.swap{animation:rise .7s cubic-bezier(.16,1,.3,1)}
-#why,.more,footer{transition:opacity .45s}.turning #why,.turning .more,.turning footer{opacity:0;pointer-events:none}
-.fresh .pitch{animation-name:rise2!important}#top.fresh h1 i{animation-name:toss2}@keyframes rise2{from{transform:translateY(40px);opacity:0}}
-#room{position:sticky;top:0;z-index:3;height:100vh;height:100svh;padding:88px max(4vw,20px) 28px;display:grid;grid-template:1fr auto auto/minmax(0,1fr) auto;gap:22px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-#room.drag{cursor:grabbing}
-#label{grid-area:2/1;align-self:end;pointer-events:none}
-#label h2{font-size:clamp(38px,4.9vw,86px)}
-#label p{color:var(--mist);margin-top:12px;max-width:36ch}
-#kinds{grid-area:1/2/3/3;align-self:center;display:flex;flex-direction:column;align-items:flex-end}
-#kinds button{min-height:46px;padding:2px 0;font:600 clamp(18px,1.7vw,25px)/1.2 var(--face),"Segoe UI",sans-serif;letter-spacing:-.03em;color:#8d80ab;transition:color .3s,transform .5s cubic-bezier(.16,1,.3,1)}
+      <section id="blocks" class="more">
+        <h2>The blocks behind the ripple</h2>
+        <p class="lead">
+          Each bar is a real Ink block this page has read. Taller bars used more gas. Open one to
+          check it in the Ink explorer.
+        </p>
+        <div id="bars" role="group" aria-label="Recent Ink blocks"></div>
+        <p id="off">Waiting for the Ink node to answer.</p>
+        <dl id="stats" hidden>
+          <div>
+            <dt>Latest block</dt>
+            <dd id="s1"></dd>
+          </div>
+          <div>
+            <dt>Transactions in it</dt>
+            <dd id="s2"></dd>
+          </div>
+          <div>
+            <dt>Gas used</dt>
+            <dd id="s3"></dd>
+          </div>
+          <div>
+            <dt>Compared with recent blocks</dt>
+            <dd id="s4"></dd>
+          </div>
+        </dl>
+      </section>
 
-#kinds button[aria-pressed=true]{color:var(--violet);transform:translateX(-14px)}
-#bar{grid-area:3/1/4/3;display:flex;align-items:center;gap:24px;cursor:auto}
-#bar label{flex:1;display:flex;align-items:center;gap:16px;color:var(--mist)}
-#bar .btn{background:var(--violet);color:var(--ink)}
-input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:44px;margin:0;background:none;cursor:ew-resize}
-input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--violet) var(--v),#4b4260 var(--v))}
-input::-moz-range-track{height:3px;border-radius:2px;background:#4b4260}input::-moz-range-progress{height:3px;background:var(--violet)}
-input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50% 50% 50% 3px;rotate:135deg;background:#fff;border:0}
-input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0}
+      <section id="six" class="more">
+        <h2>Six families, 80 numbers each</h2>
+        <div id="fam"></div>
+      </section>
 
-.more{position:relative;z-index:3;padding:clamp(76px,11vw,150px) max(4vw,20px)}
-.more h2{font-size:clamp(33px,4.6vw,74px);max-width:13em;text-wrap:balance}
-.lead{margin-top:20px;max-width:54ch;font-size:clamp(17px,1.35vw,20px);color:#d3cae8}
-#blocks{background:var(--ink)}
-#bars{display:flex;align-items:flex-end;gap:clamp(3px,.6vw,9px);height:clamp(190px,30vw,340px);margin-top:46px}
-#bars a{flex:1;height:100%;display:flex;align-items:flex-end}#bars i{display:block;width:100%;min-height:4px;border-radius:5px 5px 0 0;background:#6d4bc0;transition:height .6s cubic-bezier(.16,1,.3,1),background .25s}
-#bars a:last-child i{background:var(--violet)}
-#off{margin-top:18px;color:var(--mist)}
-#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:38px 0 0}#stats dt{color:var(--mist);font-size:16px}#stats dd{margin:6px 0 0;font-size:clamp(21px,2.3vw,36px);font-weight:600;font-variant-numeric:tabular-nums}
-#six{background:var(--paper);color:var(--ink)}
-#fam{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 26px;margin-top:54px}
-#fam button{display:block;width:100%;padding:0;text-align:left}#fam canvas{position:static;height:auto;aspect-ratio:1.25;border-radius:20px;background:#dccbff;transition:background .3s}
-#fam b{display:block;margin-top:18px;font:700 24px/1.1 var(--face),sans-serif;letter-spacing:-.04em}#fam span{display:block;margin-top:8px;color:#4c4460}
-#status{background:var(--paper);color:var(--ink);padding-top:clamp(90px,9vw,120px)}
-#six{padding-bottom:20px}
-.two{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:46px}.two>div{padding:clamp(24px,3vw,44px);border-radius:24px;background:#e6dbff}.two>div+div{background:#e9e6ee}
-.two h3{font-size:clamp(21px,1.9vw,29px)}.two ul{margin:20px 0 0;padding-left:1.15em}.two li{margin-top:11px;font-size:18px}
-#safe{background:#7540e8;color:#fff}#safe p{margin-top:24px;max-width:50ch;font-size:clamp(18px,1.6vw,23px)}
-#faq{background:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:40px}
-#faq details{border-bottom:1px solid #ffffff2b}#faq summary{padding:22px 0;font-size:20px;font-weight:600;cursor:pointer}#faq details p{padding:0 0 26px;max-width:62ch;color:#d3cae8}
-footer{background:var(--ink)}
-@media(hover:hover){.nav:hover,footer nav button:hover,footer .fx:hover,#live:hover{text-decoration:underline;text-underline-offset:6px}.acts button:hover{background:#ffffff1f}.btn:hover,#social:hover{transform:scale(1.05)}#kinds button:hover{color:#fff}#bars a:hover i{background:#fff}#fam button:hover canvas{background:#c3a5ff}#faq summary:hover{color:var(--violet)}}
-button,a,summary{-webkit-tap-highlight-color:#ffffff26}
-#menu{display:none;min-width:44px;min-height:44px;padding:0;align-items:center;justify-content:center}
-#sheet{position:fixed;z-index:6;top:72px;right:max(4vw,20px);width:min(300px,calc(100vw - 40px));max-height:calc(100vh - 92px);overflow:auto;padding:10px;border-radius:22px;background:#1b1529;color:var(--paper);display:grid}
-#sheet button{min-height:50px;padding:0 16px;text-align:left;font-size:18px;font-weight:600;border-radius:14px}#sheet button:active{background:#ffffff1f}
-@media(max-width:1020px){.nav{display:none}#menu{display:flex}}
-@media(max-width:760px){
- #stats{grid-template-columns:1fr 1fr}#fam{grid-template-columns:1fr 1fr;gap:30px 14px;margin-top:36px}#fam b{font-size:19px;margin-top:12px}#fam span{font-size:15px;line-height:1.4}
- .two,#faq{grid-template-columns:1fr}#faq{gap:20px}#bars a:nth-child(-n+8){display:none}
- header{padding:14px 20px}#live{font-size:13px}.side{gap:14px}
- .facts{grid-template-columns:1fr;gap:30px;margin-top:48px}
-}
-@media(max-width:760px) and (max-aspect-ratio:13/10){
- #top{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:18px;padding-bottom:30px}.pitch,#top h1{flex:none}.acts{margin-top:12px}
- #room{grid-template:1fr auto auto auto/minmax(0,1fr);gap:14px;padding:80px 20px 20px}
- #label{grid-area:2/1}#label h2{font-size:44px}
- #kinds{grid-area:3/1;align-self:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
- #kinds button{font-size:15px;min-height:44px;border-radius:12px;background:#231c36;color:#cfc4e8}#kinds button[aria-pressed=true]{transform:none;background:var(--violet);color:var(--ink)}
- #bar{grid-area:4/1;gap:14px}#bar label span{display:none}#bar .btn{padding:0 20px}
-}
-@media(max-width:760px) and (max-height:740px) and (max-aspect-ratio:13/10){#note{display:none}#label h2{font-size:36px}}
-@media(max-height:580px){#label h2{font-size:38px}#label p{display:none}}
-/* phones on their side */
-@media(max-height:580px) and (min-aspect-ratio:13/10){
- #top{min-height:0;padding:72px max(4vw,20px) 22px}#top h1{font-size:clamp(40px,6.4vw,64px)}.pitch{flex-basis:300px;font-size:16px;line-height:1.42}.pitch .btn{margin-top:12px;min-height:46px}
- #room{padding:68px max(4vw,20px) 12px;gap:8px}#label h2{font-size:32px}.acts{margin-top:8px}#bar label span{display:none}
- #kinds{display:grid;grid-template-columns:auto auto;gap:0 22px}#kinds button{min-height:44px;font-size:16px;text-align:right}#kinds button[aria-pressed=true]{transform:none}
-}
-@media(max-width:350px){.brand{font-size:17px;gap:7px}.brand svg{width:32px;height:32px}.side{gap:6px}#live{gap:6px;font-size:12px}}
-@media(max-width:760px) and (max-height:620px) and (max-aspect-ratio:13/10){#top{gap:12px;padding-bottom:20px;min-height:0}#top h1{font-size:38px}.pitch{font-size:16px;line-height:1.42}.pitch .btn{margin-top:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-</style>
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');window.introWait=setTimeout(()=>document.documentElement.classList.remove('intro'),6000)}</script>
-</head>
-<body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<canvas id="art" aria-hidden="true"></canvas>
+      <section id="status" class="more">
+        <h2>Where the project stands</h2>
+        <div class="two">
+          <div>
+            <h3>Working today</h3>
+            <ul>
+              <li>All 480 sculptures, drawn live on this page</li>
+              <li>Ripples driven by gas used on Ink</li>
+              <li>A link for every number, so you can share a specific one</li>
+              <li>Saving any sculpture as a PNG</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Not decided yet</h3>
+            <ul>
+              <li>How the sculptures will be released</li>
+              <li>Whether they will cost anything</li>
+              <li>The release date</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-<header>
- <button class="brand" id="home" aria-label="Onpulse, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1a15 15 0 1 1 0 30a15 15 0 1 1 0-30Z" fill="#9d6cff"/><path d="M4 19H7.5C11 19 10.5 7 14 7C18 7 15.5 25 19.5 25C23 25 21.5 15 25 15H28" transform="translate(4.6 4.6) scale(.71)" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Onpulse</button>
- <div class="side"><button class="nav" data-to="tour">Collection</button><button class="nav" data-to="why">How it works</button><button class="nav" data-to="blocks">Blocks</button><button class="nav" data-to="faq">Questions</button><a id="live" target="_blank" rel="noopener" title="Open this block in the Ink explorer" hidden><i></i><span><span class="word">Block </span><span id="block"></span></span></a><a id="social" href="https://x.com/onpulseink" target="_blank" rel="noopener" aria-label="Follow Onpulse on X" title="Follow on X"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
-</header>
-<nav id="sheet" aria-label="Page sections" hidden><button data-to="tour">Collection</button><button data-to="why">How it works</button><button data-to="blocks">Blocks</button><button data-to="six">Families</button><button data-to="status">Status</button><button data-to="faq">Questions</button><a class="fx" href="https://x.com/onpulseink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow on X</a></nav>
+      <section id="safe" class="more">
+        <h2>There is no Onpulse token or mint.</h2>
+        <p>
+          This page never asks you to connect a wallet, sign a message or send funds. If a link or a
+          direct message says otherwise, it isn't from us.
+        </p>
+      </section>
 
-<main>
- <section id="top">
-  <h1>Watch Ink move.</h1>
-  <div class="pitch"><p>Onpulse is a set of 480 digital sculptures. They read the gas used in the latest Ink block and ripple with it. Release date to be announced.</p><button class="btn" id="enter">Browse all 480</button></div>
- </section>
- <div class="fall" aria-hidden="true"></div>
- <div id="tour">
- <section id="room" aria-label="Explore the collection">
-  <div id="label"><h2 id="name"></h2><p id="note"></p><div class="acts"><button id="save">Save image</button><button id="copy">Copy link</button></div></div>
-  <nav id="kinds" aria-label="Ink families"></nav>
-  <div id="bar"><label for="no"><span>Scroll, or drag to a number</span><input id="no" type="range" min="1" max="480" value="1" aria-label="Sculpture number"></label><button class="btn" id="any">Random</button></div>
- </section>
- </div>
- <section id="why">
-  <h2>How Onpulse works</h2>
-  <div class="facts">
-   <div><h3>It reads the chain</h3><p>Every four seconds the page asks a public Ink node for the latest block and compares its gas with recent blocks. More gas than usual means a bigger ripple.</p></div>
-   <div><h3>Numbers set the shape</h3><p>There are six families with 80 numbers each. The number decides the thickness, spacing and twist, so 281 has the same proportions every time you open it.</p></div>
-   <div><h3>It runs in your browser</h3><p>Your graphics card draws the sculpture with WebGL. You don't need a wallet, and there is nothing to install.</p></div>
-  </div>
- </section>
+      <section id="faq" class="more">
+        <h2>Questions</h2>
+        <div>
+          <details open>
+            <summary>Is this an NFT collection?</summary>
+            <p>
+              Not at the moment. The sculptures exist as code on this page and nothing has been put
+              on the chain. If that changes, this page will say so first.
+            </p>
+          </details>
+          <details>
+            <summary>Is the movement really tied to Ink?</summary>
+            <p>
+              The strength of the ripple is. The page divides the gas used in the latest block by
+              the recent average and pushes the ink by that much. The slow drift is ordinary
+              animation, and scrolling or tapping stirs the ink too.
+            </p>
+          </details>
+          <details>
+            <summary>Is Onpulse run by Ink?</summary>
+            <p>
+              No. It is an independent project that reads public data from the Ink network. Ink has
+              not reviewed or endorsed it.
+            </p>
+          </details>
+          <details>
+            <summary>What does this page know about me?</summary>
+            <p>
+              There are no accounts, cookies or analytics here. Your browser does contact two
+              outside services: a public Ink node for the blocks and Google Fonts for the lettering.
+              Both can see your IP address, as any website can.
+            </p>
+          </details>
+          <details>
+            <summary>What happens if the Ink node is down?</summary>
+            <p>
+              The block number disappears and the ink keeps drifting by itself. It picks up again
+              when the node answers.
+            </p>
+          </details>
+          <details>
+            <summary>Why is it slow on my device?</summary>
+            <p>
+              The sculpture is drawn by your graphics card, many times a second. The page lowers the
+              sharpness when it can't keep up. Closing other heavy tabs usually helps.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span class="brand"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 1a15 15 0 1 1 0 30a15 15 0 1 1 0-30Z" fill="#9d6cff" />
+          <path
+            d="M4 19H7.5C11 19 10.5 7 14 7C18 7 15.5 25 19.5 25C23 25 21.5 15 25 15H28"
+            transform="translate(4.6 4.6) scale(.71)"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="5.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >Onpulse</span
+      >
+      <nav aria-label="Footer">
+        <button id="again">Back to the start</button><button data-to="tour">Collection</button
+        ><button data-to="blocks">Blocks</button><button data-to="status">Status</button
+        ><button data-to="faq">Questions</button
+        ><a class="fx" href="https://x.com/onpulseink" target="_blank" rel="noopener"
+          ><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+            /></svg
+          >Follow on X</a
+        ><a class="fx" href="https://github.com/onpulseink/onpulse" target="_blank" rel="noopener"
+          ><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"
+            /></svg
+          >GitHub</a
+        >
+      </nav>
+      <span>Release date to be announced. Independent project, not affiliated with Ink.</span>
+    </footer>
 
- <section id="blocks" class="more">
-  <h2>The blocks behind the ripple</h2>
-  <p class="lead">Each bar is a real Ink block this page has read. Taller bars used more gas. Open one to check it in the Ink explorer.</p>
-  <div id="bars" role="group" aria-label="Recent Ink blocks"></div>
-  <p id="off">Waiting for the Ink node to answer.</p>
-  <dl id="stats" hidden><div><dt>Latest block</dt><dd id="s1"></dd></div><div><dt>Transactions in it</dt><dd id="s2"></dd></div><div><dt>Gas used</dt><dd id="s3"></dd></div><div><dt>Compared with recent blocks</dt><dd id="s4"></dd></div></dl>
- </section>
+    <script id="ink-shader" type="x-shader">
+      precision highp float;uniform vec2 R;uniform float T,P,F,L,I;uniform vec2 M,O;
+      float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+      float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
+      void main(){
+       vec2 u=gl_FragCoord.xy/R,q=(gl_FragCoord.xy-.5*R)/min(R.x,R.y),o=q-O;q+=M*.05;
+       vec2 w=vec2(fbm(q*1.3+T*.05),fbm(q*1.3+vec2(5.2,1.3)-T*.04));
+       vec2 v=vec2(fbm(q*1.2+2.6*w+vec2(1.7,9.2)+T*.03),fbm(q*1.2+2.6*w+vec2(8.3,2.8)));
+       float f=fbm(q*1.1+2.4*v+vec2(0,P*(1.-L)*1.5));
+       vec3 day=mix(vec3(.50,.27,.97),vec3(.70,.54,1.),smoothstep(.25,.62,f));
+       day=mix(day,vec3(.95,.92,1.),smoothstep(.52,.82,f+w.x*.18)*.55);
+       day=mix(day,vec3(.36,.13,.86),smoothstep(.55,.8,v.y)*.6);
+       day*=mix(vec3(.50,.40,.62),vec3(1),smoothstep(-.05,.62,u.y));
+       float glow=exp(-dot(q-vec2(0,.06),q-vec2(0,.06))*2.6);
+       vec3 night=vec3(.050,.045,.066)+vec3(.30,.14,.72)*(glow*.62+smoothstep(.45,.85,f)*.22)+vec3(.5,.3,1.)*F*glow*.35;
+       float edge=u.y+(f-.45)*1.1+(w.y-.5)*.35, level=P*2.1-.55;
+       float k=smoothstep(level+.012,level-.012,edge);
+       float l2=L*2.2-.6;k*=1.-smoothstep(l2+.012,l2-.012,edge);
 
- <section id="six" class="more">
-  <h2>Six families, 80 numbers each</h2>
-  <div id="fam"></div>
- </section>
+       vec3 c=mix(day,night,k);
+       c+=vec3(.8,.62,1.)*smoothstep(.09,0.,abs(edge-l2))*step(.001,L)*(1.-L)*.7;
+       c+=vec3(.75,.55,1.)*smoothstep(.07,0.,abs(edge-level))*k*.55;
 
- <section id="status" class="more">
-  <h2>Where the project stands</h2>
-  <div class="two">
-   <div><h3>Working today</h3><ul><li>All 480 sculptures, drawn live on this page</li><li>Ripples driven by gas used on Ink</li><li>A link for every number, so you can share a specific one</li><li>Saving any sculpture as a PNG</li></ul></div>
-   <div><h3>Not decided yet</h3><ul><li>How the sculptures will be released</li><li>Whether they will cost anything</li><li>The release date</li></ul></div>
-  </div>
- </section>
-
- <section id="safe" class="more">
-  <h2>There is no Onpulse token or mint.</h2>
-  <p>This page never asks you to connect a wallet, sign a message or send funds. If a link or a direct message says otherwise, it isn't from us.</p>
- </section>
-
- <section id="faq" class="more">
-  <h2>Questions</h2>
-  <div>
-   <details open><summary>Is this an NFT collection?</summary><p>Not at the moment. The sculptures exist as code on this page and nothing has been put on the chain. If that changes, this page will say so first.</p></details>
-   <details><summary>Is the movement really tied to Ink?</summary><p>The strength of the ripple is. The page divides the gas used in the latest block by the recent average and pushes the ink by that much. The slow drift is ordinary animation, and scrolling or tapping stirs the ink too.</p></details>
-   <details><summary>Is Onpulse run by Ink?</summary><p>No. It is an independent project that reads public data from the Ink network. Ink has not reviewed or endorsed it.</p></details>
-   <details><summary>What does this page know about me?</summary><p>There are no accounts, cookies or analytics here. Your browser does contact two outside services: a public Ink node for the blocks and Google Fonts for the lettering. Both can see your IP address, as any website can.</p></details>
-   <details><summary>What happens if the Ink node is down?</summary><p>The block number disappears and the ink keeps drifting by itself. It picks up again when the node answers.</p></details>
-   <details><summary>Why is it slow on my device?</summary><p>The sculpture is drawn by your graphics card, many times a second. The page lowers the sharpness when it can't keep up. Closing other heavy tabs usually helps.</p></details>
-  </div>
- </section>
-</main>
-<footer><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1a15 15 0 1 1 0 30a15 15 0 1 1 0-30Z" fill="#9d6cff"/><path d="M4 19H7.5C11 19 10.5 7 14 7C18 7 15.5 25 19.5 25C23 25 21.5 15 25 15H28" transform="translate(4.6 4.6) scale(.71)" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Onpulse</span><nav aria-label="Footer"><button id="again">Back to the start</button><button data-to="tour">Collection</button><button data-to="blocks">Blocks</button><button data-to="status">Status</button><button data-to="faq">Questions</button><a class="fx" href="https://x.com/onpulseink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow on X</a></nav><span>Release date to be announced. Independent project, not affiliated with Ink.</span></footer>
-
-
-<script id="ink-shader" type="x-shader">
-precision highp float;uniform vec2 R;uniform float T,P,F,L,I;uniform vec2 M,O;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
-void main(){
- vec2 u=gl_FragCoord.xy/R,q=(gl_FragCoord.xy-.5*R)/min(R.x,R.y),o=q-O;q+=M*.05;
- vec2 w=vec2(fbm(q*1.3+T*.05),fbm(q*1.3+vec2(5.2,1.3)-T*.04));
- vec2 v=vec2(fbm(q*1.2+2.6*w+vec2(1.7,9.2)+T*.03),fbm(q*1.2+2.6*w+vec2(8.3,2.8)));
- float f=fbm(q*1.1+2.4*v+vec2(0,P*(1.-L)*1.5));
- vec3 day=mix(vec3(.50,.27,.97),vec3(.70,.54,1.),smoothstep(.25,.62,f));
- day=mix(day,vec3(.95,.92,1.),smoothstep(.52,.82,f+w.x*.18)*.55);
- day=mix(day,vec3(.36,.13,.86),smoothstep(.55,.8,v.y)*.6);
- day*=mix(vec3(.50,.40,.62),vec3(1),smoothstep(-.05,.62,u.y));
- float glow=exp(-dot(q-vec2(0,.06),q-vec2(0,.06))*2.6);
- vec3 night=vec3(.050,.045,.066)+vec3(.30,.14,.72)*(glow*.62+smoothstep(.45,.85,f)*.22)+vec3(.5,.3,1.)*F*glow*.35;
- float edge=u.y+(f-.45)*1.1+(w.y-.5)*.35, level=P*2.1-.55;
- float k=smoothstep(level+.012,level-.012,edge);
- float l2=L*2.2-.6;k*=1.-smoothstep(l2+.012,l2-.012,edge);
-
- vec3 c=mix(day,night,k);
- c+=vec3(.8,.62,1.)*smoothstep(.09,0.,abs(edge-l2))*step(.001,L)*(1.-L)*.7;
- c+=vec3(.75,.55,1.)*smoothstep(.07,0.,abs(edge-level))*k*.55;
-
- // opening: one drop lands on white and its ink spreads like it would in water
- if(I<8.){
-  float ol=length(o),far=length(.5*R/min(R.x,R.y)+abs(O)),b=clamp((I-.95)/2.2,0.,1.);
-  float reach=(b>0.?.24*(1.-exp(-b*9.)):-.6)+(far+.95)*b*b*(3.-2.*b);
-  float curl=fbm(mat2(.8,.6,-.6,.8)*q*2.1+w*2.2+vec2(3.,b*.6)),fine=fbm(q*6.+v*3.);
-  float d=ol+smoothstep(0.,.3,b)*((f-.45)*.5+(w.x-.5)*.35)+smoothstep(0.,.12,b)*((curl-.48)*.75+(fine-.48)*.16);
-  float ink=smoothstep(reach+.03,reach-.3-.25*b,d);
-  vec3 paper=vec3(.969,.961,.98)*(1.-.05*dot(q,q));
-  float wave=(ol-(I-.95)*.85)*16.;paper-=vec3(.05,.07,.02)*step(.95,I)*exp(-wave*wave*.12)*sin(wave)*exp(-(I-.95)*2.2);
-  c=mix(paper*exp(-vec3(1.25,2.1,.22)*ink*1.5),c,smoothstep(.3,.95,ink));
- }
- gl_FragColor=vec4(c+(h(gl_FragCoord.xy+T)-.5)*.014,1);
-}
-</script>
-<script id="sculpture-shader" type="x-shader">
-precision highp float;
-uniform vec2 R,C;uniform float S,T,P,F,G;uniform mat3 Q;uniform vec4 A,B[5],D[4];uniform float W[6];uniform vec2 N;
-float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
-mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-float tor(vec3 p,float r,float t){return length(vec2(length(p.xz)-r,p.y))-t;}
-float drift(vec3 p){float d=9.;for(int i=0;i<5;i++)d=sm(d,length(p-B[i].xyz)-B[i].w,.5);return d;}
-float coil(vec3 p){vec2 q=vec2(length(p.xz)-.82,p.y);q=r2(atan(p.z,p.x)*2.5+T*.5)*q;q.x=abs(q.x)-(.2+.12*A.x);return (length(q)-(.12+.1*A.y))*.45;}
-float reef(vec3 p){float s=3.6+2.6*A.x;vec3 q=p*s+vec3(0,T*.35,0);float g=abs(dot(sin(q),cos(q.zxy)))/s-(.05+.07*A.y);return -sm(-(length(p)-1.12),-g*.75,.1);}
-float halo(vec3 p){float t=.07+.08*A.y;vec3 a=p;a.xy=r2(T*.35)*a.xy;vec3 b=p.yxz;b.xy=r2(-T*.45)*b.xy;
- float d=sm(tor(a,1.12,t),tor(b,.84,t),.16);d=sm(d,tor(p.xzy,.55,t),.16);return sm(d,length(p)-(.18+.16*A.x),.22);}
-float bloom(vec3 p){float l=length(p.xz),a=atan(p.z,p.x)+p.y*(1.+2.*A.x)+T*.15;float e=smoothstep(0.,.95,l);
- return (length(p*vec3(1,1.12,1))-(.8+(.12+.09*A.y)*sin(a*6.)*e+.045*sin(p.y*11.-T*1.4)))*.36;}
-float prism(vec3 p){p.xz=r2(p.y*(.6+1.3*A.x)+T*.2)*p.xz;vec3 q=abs(p)-vec3(.46,.9,.46);float d=length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.13;
- return (d+(.02+.035*A.y)*sin(p.y*17.+T))*.55;}
-float bead(vec3 p){vec3 v=Q*p;v.y/=N.y;v.xz*=sqrt(N.y)*(1.+max(N.y-1.,0.)*2.8*smoothstep(-.15,.6,v.y));return (length(v)-.46+.95*N.x*N.x)*.6;}
-float map(vec3 p){
- if(N.x<.001)return bead(p);
- float d=0.,z=mix(.3,1.,N.x);vec3 w0=p;p/=z; // the form grows out of the drop, still joined to it
- if(W[0]>.01)d+=W[0]*coil(p);if(W[1]>.01)d+=W[1]*drift(p);if(W[2]>.01)d+=W[2]*reef(p);
- if(W[3]>.01)d+=W[3]*halo(p);if(W[4]>.01)d+=W[4]*bloom(p);if(W[5]>.01)d+=W[5]*prism(p);
- p=w0;d*=z;if(N.x<.999)d=sm(bead(p),d,.45*(1.-N.x)+.01);
- d-=F*.05*N.x*sin(p.x*7.+T*5.)*sin(p.y*7.-T*4.)*sin(p.z*7.);
- for(int i=0;i<4;i++)d=sm(d,length(p-D[i].xyz)-D[i].w,.24);
- return d;}
-vec3 nor(vec3 p){vec2 e=vec2(.0025,-.0025);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
-vec3 env(vec3 r){
- vec3 c=mix(vec3(.03,.01,.08),vec3(.42,.22,.95),smoothstep(-.5,.9,r.y));
- c+=vec3(1.,.97,1.)*2.2*smoothstep(.55,.68,r.y)*smoothstep(.62,.4,abs(r.x+.15));
- c+=vec3(.78,.62,1.)*1.5*smoothstep(.13,.05,abs(r.x-.78+.2*r.y))*smoothstep(-.7,-.2,r.y);
- c+=vec3(.55,.3,1.)*1.1*smoothstep(.2,.02,abs(r.x+.85))*smoothstep(.7,.1,abs(r.y));
- c+=vec3(.95,.45,.95)*.55*smoothstep(-.45,-.95,r.y);
- return c;}
-void main(){
- vec2 u=(gl_FragCoord.xy-C)/S;gl_FragColor=vec4(0);
- if(dot(u,u)>4.4||G<.01)discard;
- vec3 o=vec3(0,0,5.2),r=normalize(vec3(u,-5.2));
- float b=dot(o,r),k=b*b-dot(o,o)+3.9;if(k<0.)discard;k=sqrt(k);
- vec3 oo=o*Q,rr=r*Q;
- float t=-b-k,e=-b+k,px=1.3/S,best=9.,bt=t;
- for(int i=0;i<110;i++){float d=map(oo+rr*t);if(d<best){best=d;bt=t;}if(d<.0012||t>e)break;t+=d*.82;}
- float a=1.-smoothstep(.0012,px+.0012,best);if(a<=0.)discard;
- vec3 p=oo+rr*bt,no=nor(p),n=Q*no,v=-r;
- float nv=clamp(dot(n,v),0.,1.),fr=.05+.95*pow(1.-nv,4.);
- float ao=clamp(.35+map(p+no*.16)/.16*.65,.25,1.);
- float thin=clamp(map(p-no*.22)/-.22,0.,1.);
- vec3 L=normalize(vec3(-.4,.8,.55));float df=clamp(dot(n,L)*.5+.5,0.,1.);
- vec3 base=mix(vec3(.022,.012,.05),mix(vec3(.20,.06,.55),vec3(.60,.38,1.),df*df),P);
- base+=mix(vec3(.18,.05,.5),vec3(.85,.62,1.),P)*(1.-thin)*.45;
- vec3 film=.5+.5*cos(6.283*(nv*1.15+n.y*.25+vec3(.02,.30,.0))+vec3(0,.6,.2));film=mix(vec3(.45,.25,1.),film*vec3(1.,.62,1.15),.75);
- vec3 c=base*ao+env(reflect(-v,n))*(fr*1.1+.2)*mix(vec3(1),film*1.5,.45)*ao;
- c+=film*pow(1.-nv,2.4)*.42;
- c+=pow(max(dot(n,normalize(L+v)),0.),160.)*1.6;
- c=c/(1.+max(c-.75,0.)*.55);
- gl_FragColor=vec4(pow(c,vec3(.88))*a,a);
-}
-</script>
-<script>
-{
-// ---------- Edit these ----------
-const RPC='https://rpc-gel.inkonchain.com'; // public Ink endpoint, read only
-const KINDS=[
- ['Coil','Two tubes wound around the same ring.'],
- ['Drift','Five drops that keep merging and pulling apart.'],
- ['Reef','A thin sheet folded through a ball, with holes right through it.'],
- ['Halo','Three rings on separate axes around a small core.'],
- ['Bloom','Six deep folds wrapped around a sphere.'],
- ['Prism','A twisted square column with ridged sides.']];
-// --------------------------------
-const $=i=>document.getElementById(i),TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k,ease=(v,a,b)=>{const k=clamp((v-a)/(b-a));return k*k*(3-2*k)};
-
-function make(cv,src,names){
- const g=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});if(!g)return null;
- const pr=g.createProgram();
- for(const [ty,s] of [[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[g.FRAGMENT_SHADER,src]]){const sh=g.createShader(ty);g.shaderSource(sh,s.trim());g.compileShader(sh);if(!g.getShaderParameter(sh,g.COMPILE_STATUS)){console.error(g.getShaderInfoLog(sh));return null}g.attachShader(pr,sh)}
- g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS)){console.error(g.getProgramInfoLog(pr));return null}g.useProgram(pr);
- g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,'a');g.vertexAttribPointer(g.getAttribLocation(pr,'a'),2,g.FLOAT,false,0,0);
- const u={};for(const n of names)u[n]=g.getUniformLocation(pr,n);return{g,u,cv};
-}
-const bg=make($('bg'),$('ink-shader').textContent,['R','T','P','F','M','L','I','O']);
-const art=make($('art'),$('sculpture-shader').textContent,['R','C','S','T','P','F','G','Q','A','B','D','W','N']);
-
-const upright=matchMedia('(max-width:760px) and (max-aspect-ratio:13/10)');
-let W,H,wide,small,q=.8,target=0,along=0,roll=0,past=0,p=0,t=0,last=0,start=0,yaw=.5,pitch=.3,vy=0,vp=0,mx=0,my=0,sx=0,sy=0,flash=0,hit=0,kind=0,no=1,slow=0,fast=0,held=null;
-const w=[1,0,0,0,0,0],par=[.5,.5],P=[0,0],Q=[0,0],balls=new Float32Array(20),drops=new Float32Array(16);
-function fit(){W=$('bg').clientWidth;H=$('bg').clientHeight;wide=!upright.matches;small=!wide&&H<640;const d=Math.min(devicePixelRatio||1,2);
- if(bg){bg.cv.width=Math.ceil(W*.5);bg.cv.height=Math.ceil(H*.5)}
- if(art){art.cv.width=Math.ceil(W*d*q);art.cv.height=Math.ceil(H*d*q)}onScroll()}
-// target: the opening dive. along: the walk through all 480 forms.
-const span=()=>Math.max(1,$('tour').offsetHeight-$('room').offsetHeight);
-function onScroll(){if(turn>=0)return;const top=$('tour').offsetTop;target=clamp(scrollY/Math.max(1,top));along=clamp((scrollY-top)/span());
- const n=1+Math.round(along*479);if(n!==no)show(n);past=Math.max(0,scrollY-top-span());const c=document.body.classList;c.toggle('end',past>60);c.toggle('solid',past>H*.9)}
-
-// critically damped spring: no overshoot, no sudden change of speed
-function spring(s,to,dt,o){if(still){s[0]=to;s[1]=0;return to}const d=s[0]-to,c=(s[1]+o*d)*dt,e=Math.exp(-o*dt);s[0]=to+(d+c)*e;s[1]=(s[1]-o*c)*e;return s[0]}
-// mouse wheel inertia; touch and keyboard keep the browser's own scrolling
-
-// live activity: the latest Ink block sets the strength of the ripple
-let seen=0,usual=0;const recent=[],fmt=n=>n.toLocaleString('en-US'),SCAN='https://explorer.inkonchain.com/block/';
-const ask=(id,n)=>({jsonrpc:'2.0',id,method:'eth_getBlockByNumber',params:[n,false]});
-async function rpc(body){const a=await fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});if(!a.ok)throw Error(a.status);return a.json()}
-const tidy=b=>({n:parseInt(b.number,16),gas:parseInt(b.gasUsed,16),max:parseInt(b.gasLimit,16),tx:b.transactions.length});
-function chart(){
- const top=Math.max(...recent.map(b=>b.gas),1),box=$('bars');
- while(box.children.length<recent.length){const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.append(document.createElement('i'));box.append(a)}
- recent.forEach((b,i)=>{const a=box.children[i],t=`Block ${fmt(b.n)}: ${fmt(b.gas)} gas, ${b.tx} transactions`;a.href=SCAN+b.n;a.title=t;a.setAttribute('aria-label',t);a.firstChild.style.height=b.gas/top*100+'%'});
- const b=recent[recent.length-1],d=Math.round((b.gas/Math.max(1,usual)-1)*100);
- $('s1').textContent=fmt(b.n);$('s2').textContent=fmt(b.tx);$('s3').textContent=`${(b.gas/1e6).toFixed(1)}M of ${(b.max/1e6).toFixed(0)}M`;$('s4').textContent=d===0?'About the same':`${Math.abs(d)}% ${d>0?'more':'less'} gas`;
- $('stats').hidden=false;$('off').hidden=true;
-}
-async function pulse(){
- if(!document.hidden)try{
-  const b=tidy((await rpc(ask(1,'latest'))).result);
-  if(!recent.length)try{ // fill the chart once, with every fourth block before this one
-   const old=await rpc(Array.from({length:23},(_,i)=>ask(i,'0x'+(b.n-4*(23-i)).toString(16))));
-   recent.push(...old.filter(x=>x.result).map(x=>tidy(x.result)).sort((x,y)=>x.n-y.n));if(recent.length)usual=recent.reduce((x,y)=>x+y.gas,0)/recent.length}catch{}
-  if(b.n>seen){usual=usual||b.gas;const force=clamp(.3*b.gas/Math.max(1,usual),.08,.8);seen=b.n;if(!still)hit=Math.max(hit,force);
-   recent.push(b);if(recent.length>24)recent.shift();chart();usual=mix(usual,b.gas,.15);
-   $('block').textContent=fmt(b.n);const l=$('live');l.href=SCAN+b.n;l.hidden=false;l.classList.remove('tick');void l.offsetWidth;l.classList.add('tick')}
- }catch{$('live').hidden=true;if(!recent.length)$('off').textContent="The Ink node isn't answering right now. The page keeps trying."}
- setTimeout(pulse,4000);
-}
-// one still of each family, drawn by the same shader as the large sculpture
-function stills(){
- KINDS.forEach(([name,text],k)=>{
-  const b=document.createElement('button'),c=document.createElement('canvas'),h=document.createElement('b'),d=document.createElement('span');c.width=600;c.height=480;
-  h.textContent=name;d.textContent=`${k*80+1} to ${k*80+80}. ${text}`;b.append(c,h,d);b.onclick=()=>go(k*80+41);$('fam').append(b);
-  if(!art)return;const {g,u,cv}=art;cv.width=600;cv.height=480;const f=k*80+40,a=.5+k*.6,q=.42,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(q),sb=Math.sin(q),B=[],D=[];
-  for(let i=0;i<5;i++){const e=i*1.257;B.push(Math.sin(e*2+1)*.6,Math.cos(e*3)*.6,Math.sin(e*5)*.6,.42)}for(let i=0;i<4;i++)D.push(9,9,9,.01);
-  g.viewport(0,0,600,480);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(u.R,600,480);g.uniform2f(u.C,300,240);g.uniform1f(u.S,152);g.uniform1f(u.T,1.4);g.uniform1f(u.P,.25);g.uniform1f(u.F,0);g.uniform1f(u.G,1);g.uniform2f(u.N,1,1);
-  g.uniformMatrix3fv(u.Q,false,[ca,sb*sa,-cb*sa,0,cb,sb,sa,-sb*ca,cb*ca]);g.uniform4f(u.A,.5+.5*Math.sin(f*.085),.5+.5*Math.sin(f*.057+1),0,0);g.uniform4fv(u.B,B);g.uniform4fv(u.D,D);g.uniform1fv(u.W,KINDS.map((_,i)=>i===k?1:0));
-  g.drawArrays(g.TRIANGLES,0,3);c.getContext('2d').drawImage(cv,0,0)});
-}
-// opening: a drop falls on white, its ink fills the page and the drop itself opens into the sculpture
-let intro=still?9:0,hurry=1,landed=false;
-for(const ev of ['wheel','pointerdown','keydown','touchstart'])addEventListener(ev,()=>hurry=2.5,{passive:true,once:true});
-function introStep(dt){if(intro>=9)return;const was=intro;intro+=dt*hurry;if(was<.95&&intro>=.95)splash();
- if(!landed&&intro>=1.65){landed=true;document.documentElement.classList.remove('intro')}if(intro>=3.4)intro=9}
-// past the last section the page turns over: violet ink floods up and the start comes back
-// its sound: a water drop, then ink spreading. Browsers may hold it back until the visitor has touched the page
-let ctx=null;const AC=window.AudioContext||window.webkitAudioContext;
-if(!still&&AC)try{ctx=new AC();ctx.resume().catch(()=>{});for(const ev of ['pointerdown','keydown','touchend'])addEventListener(ev,()=>{if(ctx&&intro<.95)ctx.resume().catch(()=>{})},{passive:true})}catch{ctx=null}
-function splash(){
- if(!ctx)return;const c=ctx;ctx=null;if(c.state!=='running'||document.hidden){c.close();return}
- const a=c.currentTime+.01,out=c.createGain(),n=c.sampleRate,wet=c.createConvolver(),ir=c.createBuffer(2,n*2,n);out.gain.value=.5;out.connect(c.destination);
- for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}wet.buffer=ir;const wg=c.createGain();wg.gain.value=.3;wet.connect(wg).connect(out);
- const env=(v,at,up,down)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+up);g.gain.exponentialRampToValueAtTime(.0001,at+up+down);g.connect(out);g.connect(wet);return g};
- const tone=(f0,f1,slide,v,at,up,down)=>{const o=c.createOscillator();o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+slide);o.connect(env(v,at,up,down));o.start(at);o.stop(at+up+down+.05)};
- tone(380,1250,.09,.55,a,.004,.16);tone(620,1700,.06,.2,a+.13,.004,.1);tone(150,58,.25,.6,a,.006,.4);
- const b=c.createBufferSource(),q=c.createBiquadFilter(),buf=c.createBuffer(1,n*2,n),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- b.buffer=buf;b.loop=true;q.type='lowpass';q.frequency.setValueAtTime(180,a);q.frequency.exponentialRampToValueAtTime(900,a+.9);q.frequency.exponentialRampToValueAtTime(140,a+2.4);b.connect(q).connect(env(1,a+.05,.85,1.6));b.start(a);b.stop(a+2.7);
- [220,277.2,329.6,440].forEach((f,i)=>tone(f,f*1.001,1,.12,a+.35+i*.16,.35,1.8));
- setTimeout(()=>c.close(),5500);
-}
-let turn=-1,wash=0,from=0,over=0,downAt=0;
-const bottom=()=>document.documentElement.scrollHeight-innerHeight;
-function again(){if(turn>=0)return;gliding=false;over=0;if(still){scrollTo(0,0);return}turn=0;from=Math.min(past,H*.98);document.body.classList.add('turning')}
-function turnStep(dt){if(turn<0)return;turn+=dt/1.8;target=along=0;wash=ease(turn,0,.95);past=from*(1-ease(turn,.12,1));
- if(turn>=1){turn=-1;wash=0;past=0;p=0;P[0]=P[1]=0;scrollTo({top:0,behavior:'instant'});document.body.classList.remove('turning','end','solid');$('top').classList.remove('fresh');void $('top').offsetWidth;$('top').classList.add('fresh')}}
-// ask for a deliberate extra scroll at the bottom, not leftover momentum
-function push(d){const now=performance.now();if(scrollY<bottom()-3){downAt=0;over=0;return}if(!downAt)downAt=now;if(d<=0){over=0;return}if(now-downAt>450)over+=d;if(over>180)again()}
-const hero=$('top');let shown=1,violet=false,shot=null,box=[0,0,1];
-let gliding=false,at=0,goal=0;
-function glideStep(dt){if(!gliding)return;at+=(goal-at)*(1-Math.exp(-dt*7.5));if(Math.abs(goal-at)<.4){at=goal;gliding=false}scrollTo({top:at,behavior:'instant'})}
-if(!still)addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(turn>=0)return;push(e.deltaY);if(turn>=0)return;
- if(!gliding){at=goal=scrollY;gliding=true}
- goal=clamp(goal+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?H:1),0,document.documentElement.scrollHeight-H)},{passive:false});
-for(const ev of ['pointerdown','keydown','touchstart'])addEventListener(ev,()=>gliding=false,{passive:true,capture:true});
-
-function draw(now){
- requestAnimationFrame(draw);
- const raw=(now-last)/1000,dt=Math.min(raw,.05);last=now;introStep(Math.min(raw,intro?.12:.05));
- // adapt resolution so motion stays smooth
- if(raw<.25){if(raw>.026){slow++;fast=0}else{fast++;slow=Math.max(0,slow-1)}
-  const low=Math.min(.8,.85/Math.min(devicePixelRatio||1,2));if(slow>14&&q>low){q=Math.max(low,q*.82);slow=0;fit()}else if(fast>400&&q<.8){q=Math.min(.8,q*1.12);fast=0;fit()}}
- if(!still)t+=dt;
- const k=r=>still?1:1-Math.exp(-dt*r);
- glideStep(dt);turnStep(dt);p=spring(P,target,dt,8);roll=spring(Q,along,dt,6.5);flash+=(Math.min(1,hit+Math.min(.6,Math.abs(Q[1])*1.6))-flash)*k(6);sx+=(mx-sx)*k(4);sy+=(my-sy)*k(4);hit*=still?0:Math.exp(-dt*1.8);
- // the form is a continuous function of the smoothed scroll, so neighbours melt into each other
- const f=roll*479,melt=x=>ease(x,-.2,.2);
- for(let i=0;i<6;i++)w[i]=(i?melt(f/80-i):1)-(i<5?melt(f/80-i-1):0);
- par[0]=.5+.5*Math.sin(f*.085);par[1]=.5+.5*Math.sin(f*.057+1);
- if(!held&&!still)yaw+=dt*.22;yaw+=vy*dt;pitch=clamp(pitch+vp*dt,-1.2,1.2);vy*=Math.exp(-dt*2.6);vp*=Math.exp(-dt*2.6);
- const night=ease(p,.42,.72),seen1=turn>=0?0:1-ease(scrollY/H,.04,.34);if(seen1!==shown){shown=seen1;hero.style.opacity=shown;hero.style.visibility=shown?'':'hidden'}
- // white logo while the ink behind the header is violet
- const over=turn>=0?wash>.72:ease(p,.05,.9)<.72;if(over!==violet)document.body.classList.toggle('violet',violet=over);
- // fall, wobble on landing, then unfold
- const I=intro,fall=clamp((I-.2)/.75),hitT=Math.max(0,I-.95),stretch=I>8?1:I<.95?1+.5*fall*fall:1+.5*Math.exp(-hitT*4.5)*Math.cos(hitT*13);
- const open=clamp((I-1.12)/1.35),morph=open*open*open*(open*(open*6-15)+10),un=clamp((I-1.12)/1.9),grow=ease(I,2,3.2),spin=-2.8*Math.pow(1-un,3),pop=1+1.9*Math.pow(open-1,3)+.9*Math.pow(open-1,2);
- const dive=Math.sin(ease(p,.05,.95)*Math.PI);
- const size=mix(wide?Math.min(H*(H<520?.17:.27),W*.19):Math.min(W*.31,H*(small?.13:.155)),wide?Math.min(H*.245,W*.2):Math.min(W*.33,H*.17),p)*(1+dive*.55)*mix(.62,1,pop);
- const cx=W*mix(wide?.64:.5,.5,ease(p,.1,.8))+sx*18,cy=H*mix(wide?(H<520?.33:.37):small?.245:H<740?.27:.31,wide?.4:.3,p)+sy*12+Math.sin(t*.8)*7-past;
- if(bg){const {g,u,cv}=bg;g.uniform1f(u.I,intro);g.uniform2f(u.O,(cx-W/2)/Math.min(W,H),(H/2-cy)/Math.min(W,H));g.viewport(0,0,cv.width,cv.height);g.uniform2f(u.R,cv.width,cv.height);g.uniform1f(u.T,t);g.uniform1f(u.P,turn>=0?1:ease(p,.05,.9));g.uniform1f(u.L,wash);g.uniform1f(u.F,flash);g.uniform2f(u.M,sx,-sy);g.drawArrays(g.TRIANGLES,0,3)}
- if(!art)return;
- const {g,u,cv}=art,s=cv.width/W;
- if(past>H){g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);return}
- const a=yaw+spin+sx*.5+p*4+roll*TAU*3,b=pitch+sy*.35+dive*.6+Math.sin(roll*TAU*3)*.45,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
- for(let i=0;i<5;i++){const f=i*1.257,r=.38+.3*par[0];balls.set([Math.sin(t*.7+f*2)*r,Math.cos(t*.55+f*3)*r*1.15,Math.sin(t*.62+f*5)*r,.36+.1*Math.sin(f*7)+.12*par[1]],i*4)}
- for(let i=0;i<4;i++){const f=i*TAU/4,r=1.38+.12*Math.sin(t*.9+i*2)-(i%2)*.28*(1-flash)+flash*.2;drops.set([Math.cos(t*(.45+i*.07)+f)*r,Math.sin(t*.6+i*1.9)*.62,Math.sin(t*(.45+i*.07)+f)*r*.85,(.055+.03*i%.075+flash*.07)*grow-(1-grow)*.06],i*4)}
- box=[cx,cy,size];
- g.viewport(0,0,cv.width,cv.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
- g.uniform2f(u.R,cv.width,cv.height);g.uniform2f(u.C,cx*s,(H-cy+(1-fall*fall)*(cy+size)-Math.exp(-hitT*4)*Math.sin(hitT*9)*size*.16)*s);g.uniform1f(u.S,size*s);g.uniform1f(u.T,t);g.uniform1f(u.P,night);g.uniform1f(u.F,flash+dive*.5);g.uniform1f(u.G,1);g.uniform2f(u.N,morph,stretch);
- g.uniformMatrix3fv(u.Q,false,[ca,sb*sa,-cb*sa,0,cb,sb,sa,-sb*ca,cb*ca]);
- g.uniform4f(u.A,par[0],par[1],0,0);g.uniform4fv(u.B,balls);g.uniform4fv(u.D,drops);g.uniform1fv(u.W,w);
- g.drawArrays(g.TRIANGLES,0,3);
- if(shot){ // same moment, drawn again as a square
-  const d=1400;cv.width=cv.height=d;g.viewport(0,0,d,d);g.uniform2f(u.R,d,d);g.uniform2f(u.C,d/2,d/2);g.uniform1f(u.S,d/3.5);g.drawArrays(g.TRIANGLES,0,3);
-  if(bg){const {g,u,cv}=bg;cv.width=cv.height=d;g.viewport(0,0,d,d);g.uniform2f(u.R,d,d);g.uniform2f(u.O,0,0);g.drawArrays(g.TRIANGLES,0,3)}
-  shot(d);shot=null;fit()}
-}
-
-const tabs=KINDS.map(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(i*80+41);$('kinds').append(b);return b});
-function go(n){if(turn>=0)return;gliding=false;show(n);scrollTo({top:Math.round($('tour').offsetTop+(n-1)/479*span()),behavior:'instant'})}
-function show(n){no=n;const k=Math.floor((n-1)/80);if(k!==kind&&!still){const h=$('name');h.classList.remove('swap');void h.offsetWidth;h.classList.add('swap')}kind=k;
- 
- $('name').textContent=`${KINDS[k][0]} ${String(n).padStart(3,'0')}`;$('note').textContent=KINDS[k][1];
- const r=$('no');r.value=n;r.style.setProperty('--v',(n-1)/479*100+'%');r.setAttribute('aria-valuetext',$('name').textContent);
- tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}
-$('no').oninput=e=>go(+e.target.value);
-$('any').onclick=()=>{let n;do n=1+Math.floor(Math.random()*480);while(Math.floor((n-1)/80)===kind);go(n)};
-// in-page navigation without changing the address
-function travel(y){if(turn>=0)return;if(still){scrollTo({top:y,behavior:'instant'});return}at=scrollY;goal=y;gliding=true}
-$('home').onclick=()=>travel(0);$('enter').onclick=()=>travel($('tour').offsetTop);
-document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>travel($(b.dataset.to).offsetTop));
-const say=(b,t)=>{const o=b.dataset.say||(b.dataset.say=b.textContent);b.style.minWidth=b.offsetWidth+'px';b.textContent=t;clearTimeout(b.wait);b.wait=setTimeout(()=>b.textContent=o,1800)};
-$('copy').onclick=async()=>{const u=location.href.split(/[?#]/)[0]+'?form='+no;try{await navigator.clipboard.writeText(u);say($('copy'),'Copied')}catch{prompt('Copy this link',u)}};
-if(!art)$('save').hidden=true;
-$('save').onclick=()=>{shot=d=>{const o=document.createElement('canvas'),x=o.getContext('2d');o.width=o.height=d;x.fillStyle='#150f26';x.fillRect(0,0,d,d);for(const e of [bg,art])if(e)x.drawImage(e.cv,0,0,d,d);
- const file=`onpulse-${String(no).padStart(3,'0')}.png`;o.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say($('save'),'Saved')})}};
-// menu for phones and tablets
-const menu=o=>{$('sheet').hidden=!o;$('menu').setAttribute('aria-expanded',o)};
-$('menu').onclick=()=>menu($('sheet').hidden);
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden){menu(false);$('menu').focus()}});
-addEventListener('scroll',()=>{if(!$('sheet').hidden)menu(false)},{passive:true});
-// phones may drop the graphics context while the tab is away
-for(const e of [bg,art])if(e){e.cv.addEventListener('webglcontextlost',x=>x.preventDefault());e.cv.addEventListener('webglcontextrestored',()=>location.reload())}
-if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-let ty=0;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;downAt=scrollY>=bottom()-3?1:0},{passive:true});
-addEventListener('touchmove',e=>{if(downAt===1&&ty-e.touches[0].clientY>70)again()},{passive:true});
-addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','End'].includes(e.key)&&!e.repeat&&e.target===document.body&&scrollY>=bottom()-3)again()});
-$('again').onclick=again;
-const room=$('room');
-room.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label'))return;held={x:e.clientX,y:e.clientY,far:0};room.classList.add('drag')});
-addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;if(!held)return;const dx=e.clientX-held.x,dy=e.clientY-held.y;held.far+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.006;pitch=clamp(pitch+dy*.006,-1.2,1.2);vy=mix(vy,dx*.2,.35);vp=mix(vp,dy*.2,.35);held.x=e.clientX;held.y=e.clientY});
-const drop=e=>{held=null;room.classList.remove('drag');if(e.pointerType!=='mouse')mx=my=0};
-addEventListener('pointerup',e=>{if(held&&held.far<6&&!still)hit=1;drop(e)});addEventListener('pointercancel',drop);
-addEventListener('keydown',e=>{if(target<.9||past>60||e.target.id==='no'||e.altKey||e.ctrlKey||e.metaKey)return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d)go((no-1+d+480)%480+1)});
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{ // keep the same number when the window changes size
- const n=no,inside=target>=1&&past<=0,w0=W,h0=H;if(inside){W=$('bg').clientWidth;H=$('bg').clientHeight;if(W!==w0||H!==h0)go(n)}fit()});
-// a refresh always starts at the top; a shared ?form= link still opens its sculpture the first time
-if('scrollRestoration' in history)history.scrollRestoration='manual';
-if(performance.getEntriesByType('navigation')[0]?.type==='reload'&&location.search)history.replaceState(null,'',location.pathname);
-scrollTo({top:0,behavior:'instant'});
-addEventListener('pageshow',e=>{if(e.persisted)scrollTo({top:0,behavior:'instant'})});
-clearTimeout(window.introWait); // the opening waits if the tab is still in the background
-show(1);stills();fit();
-const first=+new URLSearchParams(location.search).get('form');if(Number.isInteger(first)&&first>0&&first<481){go(first)}
-{const h=document.querySelector('#top h1'),line=h.textContent;let i=0;h.setAttribute('aria-label',line);h.textContent='';
- line.split(' ').forEach((word,j)=>{if(j)h.append(' ');const s=document.createElement('span');s.setAttribute('aria-hidden','true');for(const ch of word){const c=document.createElement('i');c.textContent=ch;c.style.setProperty('--i',i++);s.append(c)}h.append(s)})}
-P[0]=target;Q[0]=along;requestAnimationFrame(draw);pulse();
-}
-</script>
-</body>
+       // opening: one drop lands on white and its ink spreads like it would in water
+       if(I<8.){
+        float ol=length(o),far=length(.5*R/min(R.x,R.y)+abs(O)),b=clamp((I-.95)/2.2,0.,1.);
+        float reach=(b>0.?.24*(1.-exp(-b*9.)):-.6)+(far+.95)*b*b*(3.-2.*b);
+        float curl=fbm(mat2(.8,.6,-.6,.8)*q*2.1+w*2.2+vec2(3.,b*.6)),fine=fbm(q*6.+v*3.);
+        float d=ol+smoothstep(0.,.3,b)*((f-.45)*.5+(w.x-.5)*.35)+smoothstep(0.,.12,b)*((curl-.48)*.75+(fine-.48)*.16);
+        float ink=smoothstep(reach+.03,reach-.3-.25*b,d);
+        vec3 paper=vec3(.969,.961,.98)*(1.-.05*dot(q,q));
+        float wave=(ol-(I-.95)*.85)*16.;paper-=vec3(.05,.07,.02)*step(.95,I)*exp(-wave*wave*.12)*sin(wave)*exp(-(I-.95)*2.2);
+        c=mix(paper*exp(-vec3(1.25,2.1,.22)*ink*1.5),c,smoothstep(.3,.95,ink));
+       }
+       gl_FragColor=vec4(c+(h(gl_FragCoord.xy+T)-.5)*.014,1);
+      }
+    </script>
+    <script id="sculpture-shader" type="x-shader">
+      precision highp float;
+      uniform vec2 R,C;uniform float S,T,P,F,G;uniform mat3 Q;uniform vec4 A,B[5],D[4];uniform float W[6];uniform vec2 N;
+      float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+      mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+      float tor(vec3 p,float r,float t){return length(vec2(length(p.xz)-r,p.y))-t;}
+      float drift(vec3 p){float d=9.;for(int i=0;i<5;i++)d=sm(d,length(p-B[i].xyz)-B[i].w,.5);return d;}
+      float coil(vec3 p){vec2 q=vec2(length(p.xz)-.82,p.y);q=r2(atan(p.z,p.x)*2.5+T*.5)*q;q.x=abs(q.x)-(.2+.12*A.x);return (length(q)-(.12+.1*A.y))*.45;}
+      float reef(vec3 p){float s=3.6+2.6*A.x;vec3 q=p*s+vec3(0,T*.35,0);float g=abs(dot(sin(q),cos(q.zxy)))/s-(.05+.07*A.y);return -sm(-(length(p)-1.12),-g*.75,.1);}
+      float halo(vec3 p){float t=.07+.08*A.y;vec3 a=p;a.xy=r2(T*.35)*a.xy;vec3 b=p.yxz;b.xy=r2(-T*.45)*b.xy;
+       float d=sm(tor(a,1.12,t),tor(b,.84,t),.16);d=sm(d,tor(p.xzy,.55,t),.16);return sm(d,length(p)-(.18+.16*A.x),.22);}
+      float bloom(vec3 p){float l=length(p.xz),a=atan(p.z,p.x)+p.y*(1.+2.*A.x)+T*.15;float e=smoothstep(0.,.95,l);
+       return (length(p*vec3(1,1.12,1))-(.8+(.12+.09*A.y)*sin(a*6.)*e+.045*sin(p.y*11.-T*1.4)))*.36;}
+      float prism(vec3 p){p.xz=r2(p.y*(.6+1.3*A.x)+T*.2)*p.xz;vec3 q=abs(p)-vec3(.46,.9,.46);float d=length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.13;
+       return (d+(.02+.035*A.y)*sin(p.y*17.+T))*.55;}
+      float bead(vec3 p){vec3 v=Q*p;v.y/=N.y;v.xz*=sqrt(N.y)*(1.+max(N.y-1.,0.)*2.8*smoothstep(-.15,.6,v.y));return (length(v)-.46+.95*N.x*N.x)*.6;}
+      float map(vec3 p){
+       if(N.x<.001)return bead(p);
+       float d=0.,z=mix(.3,1.,N.x);vec3 w0=p;p/=z; // the form grows out of the drop, still joined to it
+       if(W[0]>.01)d+=W[0]*coil(p);if(W[1]>.01)d+=W[1]*drift(p);if(W[2]>.01)d+=W[2]*reef(p);
+       if(W[3]>.01)d+=W[3]*halo(p);if(W[4]>.01)d+=W[4]*bloom(p);if(W[5]>.01)d+=W[5]*prism(p);
+       p=w0;d*=z;if(N.x<.999)d=sm(bead(p),d,.45*(1.-N.x)+.01);
+       d-=F*.05*N.x*sin(p.x*7.+T*5.)*sin(p.y*7.-T*4.)*sin(p.z*7.);
+       for(int i=0;i<4;i++)d=sm(d,length(p-D[i].xyz)-D[i].w,.24);
+       return d;}
+      vec3 nor(vec3 p){vec2 e=vec2(.0025,-.0025);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+      vec3 env(vec3 r){
+       vec3 c=mix(vec3(.03,.01,.08),vec3(.42,.22,.95),smoothstep(-.5,.9,r.y));
+       c+=vec3(1.,.97,1.)*2.2*smoothstep(.55,.68,r.y)*smoothstep(.62,.4,abs(r.x+.15));
+       c+=vec3(.78,.62,1.)*1.5*smoothstep(.13,.05,abs(r.x-.78+.2*r.y))*smoothstep(-.7,-.2,r.y);
+       c+=vec3(.55,.3,1.)*1.1*smoothstep(.2,.02,abs(r.x+.85))*smoothstep(.7,.1,abs(r.y));
+       c+=vec3(.95,.45,.95)*.55*smoothstep(-.45,-.95,r.y);
+       return c;}
+      void main(){
+       vec2 u=(gl_FragCoord.xy-C)/S;gl_FragColor=vec4(0);
+       if(dot(u,u)>4.4||G<.01)discard;
+       vec3 o=vec3(0,0,5.2),r=normalize(vec3(u,-5.2));
+       float b=dot(o,r),k=b*b-dot(o,o)+3.9;if(k<0.)discard;k=sqrt(k);
+       vec3 oo=o*Q,rr=r*Q;
+       float t=-b-k,e=-b+k,px=1.3/S,best=9.,bt=t;
+       for(int i=0;i<110;i++){float d=map(oo+rr*t);if(d<best){best=d;bt=t;}if(d<.0012||t>e)break;t+=d*.82;}
+       float a=1.-smoothstep(.0012,px+.0012,best);if(a<=0.)discard;
+       vec3 p=oo+rr*bt,no=nor(p),n=Q*no,v=-r;
+       float nv=clamp(dot(n,v),0.,1.),fr=.05+.95*pow(1.-nv,4.);
+       float ao=clamp(.35+map(p+no*.16)/.16*.65,.25,1.);
+       float thin=clamp(map(p-no*.22)/-.22,0.,1.);
+       vec3 L=normalize(vec3(-.4,.8,.55));float df=clamp(dot(n,L)*.5+.5,0.,1.);
+       vec3 base=mix(vec3(.022,.012,.05),mix(vec3(.20,.06,.55),vec3(.60,.38,1.),df*df),P);
+       base+=mix(vec3(.18,.05,.5),vec3(.85,.62,1.),P)*(1.-thin)*.45;
+       vec3 film=.5+.5*cos(6.283*(nv*1.15+n.y*.25+vec3(.02,.30,.0))+vec3(0,.6,.2));film=mix(vec3(.45,.25,1.),film*vec3(1.,.62,1.15),.75);
+       vec3 c=base*ao+env(reflect(-v,n))*(fr*1.1+.2)*mix(vec3(1),film*1.5,.45)*ao;
+       c+=film*pow(1.-nv,2.4)*.42;
+       c+=pow(max(dot(n,normalize(L+v)),0.),160.)*1.6;
+       c=c/(1.+max(c-.75,0.)*.55);
+       gl_FragColor=vec4(pow(c,vec3(.88))*a,a);
+      }
+    </script>
+    <script src="js/main.js"></script>
+  </body>
 </html>
