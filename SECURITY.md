@@ -4,8 +4,6 @@
 
 The site at https://onpulse.ink never asks you to connect a wallet, sign a message or send funds.
 
-The only $ONPULSE contract address on Ink is `0x1067c532a28FB33E325007E98300c9Df4a4702d8`. It is published at https://onpulse.ink and in the README of this repository. Any other address isn't ours.
-
 If a page, account or message says otherwise, it isn't from us. Our only account on X is [@Onpulseink](https://x.com/Onpulseink).
 
 ## Reporting a problem

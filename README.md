@@ -1,11 +1,11 @@
 <p align="center"><img src="logo.svg" width="88" alt="Onpulse logo"></p>
 <h1 align="center">Onpulse</h1>
-<p align="center">480 digital sculptures that ripple with the gas used in the latest Ink block.</p>
+<p align="center">480 digital sculptures that ripple with the gas used in the latest Robinhood Chain block.</p>
 <p align="center"><a href="https://onpulse.ink">Website</a> · <a href="https://x.com/Onpulseink">X</a> · <a href="docs/sculptures.md">The sculptures</a> · <a href="docs/how-it-works.md">How it works</a></p>
 
-![A dark violet ink sculpture beside the words Watch Ink move](preview.jpg)
+![A dark violet sculpture beside the words Watch Robinhood move](preview.jpg)
 
-A block explorer shows you numbers. Onpulse shows you the same activity as movement: when a block on [Ink](https://inkonchain.com) uses more gas than usual, the ink on screen ripples harder.
+A block explorer shows you numbers. Onpulse shows you the same activity as movement: when a block on [Robinhood Chain](https://docs.robinhood.com/chain) uses more gas than usual, the sculpture on screen ripples harder.
 
 ## Contents
 
@@ -31,7 +31,7 @@ A block explorer shows you numbers. Onpulse shows you the same activity as movem
 - Drag or swipe a sculpture to turn it, or tap it to send a ripple through it.
 - Open a number directly: [`onpulse.ink/?form=281`](https://onpulse.ink/?form=281).
 - Save any sculpture as a 1400 × 1400 PNG.
-- See the last 24 blocks the page has read, each linked to the Ink explorer.
+- See the last 24 blocks the page has read, each linked to the block explorer.
 
 ## The six families
 
@@ -57,7 +57,7 @@ The number sets the proportions, so 281 is built the same way every time. [docs/
 
 ## From block to ripple
 
-1. Every four seconds the page asks a public Ink node for the latest block.
+1. Every four seconds the page asks a public Robinhood Chain node for the latest block.
 2. It compares the gas used with a running average of recent blocks.
 3. The ratio becomes the strength of the ripple, held between a floor and a ceiling so a quiet block still registers and a busy one doesn't tear the shape apart.
 
@@ -93,7 +93,7 @@ strength = clamp(0.3 × gas / usual, 0.08, 0.8)
 |---|---|
 | Page | HTML, CSS and JavaScript, no framework |
 | Graphics | WebGL 1 with two GLSL fragment shaders |
-| Chain data | Ink JSON-RPC, `eth_getBlockByNumber` |
+| Chain data | Robinhood Chain JSON-RPC, `eth_getBlockByNumber` |
 | Sound | Web Audio, generated in the browser |
 | Lettering | Unbounded and Figtree |
 | Hosting | Static files on Vercel |
@@ -112,7 +112,7 @@ python -m http.server 4173
 
 Then open http://localhost:4173.
 
-To use a different Ink node, change the `RPC` constant at the top of [`js/main.js`](js/main.js). The node has to allow requests from browsers (CORS).
+To use different nodes, change the `RPC` list at the top of [`js/main.js`](js/main.js). Each node has to allow requests from browsers (CORS).
 
 ## Project layout
 
@@ -133,7 +133,7 @@ The shaders sit in their own `<script>` blocks in `index.html`: `ink-shader` dra
 
 | Page | What it covers |
 |---|---|
-| [How it works](docs/how-it-works.md) | From an Ink block to a ripple on screen |
+| [How it works](docs/how-it-works.md) | From a block to a ripple on screen |
 | [The sculptures](docs/sculptures.md) | The six families and what each number changes |
 | [Architecture](docs/architecture.md) | How the script is organised and what happens in a frame |
 | [Rendering](docs/rendering.md) | Distance functions, ray marching, light and the ink background |
@@ -154,7 +154,7 @@ The sculpture is ray marched for every pixel, which is heavy for older graphics 
 
 ## Privacy
 
-There are no accounts, cookies or analytics. The page contacts two outside services: a public Ink RPC node for block data and Google Fonts for the lettering. Both can see your IP address, as any website can.
+There are no accounts, cookies or analytics. The page contacts two outside services: a public Robinhood Chain RPC node for block data and Google Fonts for the lettering. Both can see your IP address, as any website can.
 
 ## Accessibility
 
@@ -171,25 +171,25 @@ The sculptures themselves are visual. Each one has its family, number and a shor
 Not at the moment. The sculptures exist as code on the site and nothing has been put on the chain.
 
 **What is $ONPULSE?**
-A community token on Ink, launched on 28 December 2026. It gives no rights to the sculptures and no promise of profit, and you don't need it to use the site. Tokens like this can lose all of their value.
+A community token launched on Ink on 28 December 2026. It is not on Robinhood Chain and Robinhood has nothing to do with it. It gives no rights to the sculptures and no promise of profit, and you don't need it to use the site. Tokens like this can lose all of their value.
 
-**Is the movement really tied to Ink?**
-The ripples are. Each one is sized from the gas used in a real block, and every bar in the chart links to that block in the Ink explorer. The slow turning is there all the time.
+**Is the movement really tied to Robinhood Chain?**
+The ripples are. Each one is sized from the gas used in a real block, and every bar in the chart links to that block in the explorer. The slow turning is there all the time.
 
 **Does it show every block?**
-No. Ink produces blocks faster than the page reads them, so it samples the latest one every few seconds.
+No. Robinhood Chain produces blocks faster than the page reads them, so it samples the latest one every few seconds.
 
 **Will the same number always look the same?**
 Its proportions will. The sculpture keeps turning, so the angle differs from one visit to the next.
 
-**What happens if the Ink node is down?**
+**What happens if the node is down?**
 The block number disappears and the sculptures keep moving without new ripples. The page never fills the gap with made-up data.
 
 **Do I need a wallet?**
 No. The site has nothing to connect a wallet to.
 
-**Is Onpulse run by Ink?**
-No. It is an independent project that reads public data from the Ink network.
+**Is Onpulse run by Robinhood?**
+No. It is an independent project that reads public data from Robinhood Chain.
 
 **Can I reuse the code or the images?**
 No licence has been chosen yet, so all rights are reserved for now. Open an issue if you have something in mind.
@@ -199,7 +199,7 @@ No licence has been chosen yet, so all rights are reserved for now. Open an issu
 Working today:
 
 - [x] All 480 sculptures
-- [x] Ripples driven by gas used on Ink
+- [x] Ripples driven by gas used on Robinhood Chain
 - [x] A link for every number
 - [x] PNG export
 
@@ -209,15 +209,7 @@ Not decided yet:
 - [ ] Whether they will cost anything
 - [ ] The release date
 
-**$ONPULSE is live on Ink.** This is the only contract address, and it is also published at [onpulse.ink](https://onpulse.ink). Any other token using our name isn't ours.
-
-```
-0x1067c532a28FB33E325007E98300c9Df4a4702d8
-```
-
-It launched on 28 December 2026 through [Hookit](https://www.hookit.fun/token/0x1067c532a28FB33E325007E98300c9Df4a4702d8). The wallet that launched it bought about 0.6% of the supply at launch. Each trade pays a fee of up to 2.5%, and part of that fee goes to us.
-
-Onpulse is an independent project and is not affiliated with Ink.
+Onpulse is an independent project and is not affiliated with Robinhood.
 
 ## Contributing
 

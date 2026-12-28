@@ -22,7 +22,7 @@ Both canvases are fixed to the screen. The page scrolls over them, and the scrip
 | `blocks` | Chart of recent blocks and four figures |
 | `six` | One picture per family |
 | `status` | What works and what is undecided |
-| `safe` | Token contract address and what the page never asks for |
+| `safe` | Official accounts and what the page never asks for |
 | `faq` | Questions |
 
 ## Main functions
@@ -62,6 +62,6 @@ The only thing read from the address is `form`, a number from 1 to 480. Moving t
 |---|---|
 | No WebGL | Shows a plain gradient and hides Save image |
 | Graphics context lost | Reloads when the browser restores it |
-| Ink node doesn't answer | Hides the block number and tries again |
+| Neither node answers | Hides the block number and tries again |
 | Clipboard blocked | Shows the link in a prompt to copy by hand |
 | Sound blocked | Plays the opening silently |

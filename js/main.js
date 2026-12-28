@@ -1,6 +1,7 @@
 {
   // ---------- Edit these ----------
-  const RPC = 'https://rpc-gel.inkonchain.com'; // public Ink endpoint, read only
+  // public Robinhood Chain nodes, read only; the second is used when the first fails
+  const RPC = ['https://rpc.mainnet.chain.robinhood.com', 'https://robinhood-rpc.publicnode.com'];
   const KINDS = [
     ['Coil', 'Two tubes wound around the same ring.'],
     ['Drift', 'Five drops that keep merging and pulling apart.'],
@@ -156,20 +157,29 @@
   }
   // mouse wheel inertia; touch and keyboard keep the browser's own scrolling
 
-  // live activity: the latest Ink block sets the strength of the ripple
+  // live activity: the latest Robinhood Chain block sets the strength of the ripple
   let seen = 0,
     usual = 0;
   const recent = [],
     fmt = (n) => n.toLocaleString('en-US'),
-    SCAN = 'https://explorer.inkonchain.com/block/';
+    SCAN = 'https://robinhoodchain.blockscout.com/block/';
   const ask = (id, n) => ({
     jsonrpc: '2.0',
     id,
     method: 'eth_getBlockByNumber',
     params: [n, false],
   });
+  let node = 0;
   async function rpc(body) {
-    const a = await fetch(RPC, {
+    try {
+      return await send(body);
+    } catch {
+      node = (node + 1) % RPC.length;
+      return send(body);
+    }
+  }
+  async function send(body) {
+    const a = await fetch(RPC[node], {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
@@ -181,7 +191,6 @@
   const tidy = (b) => ({
     n: parseInt(b.number, 16),
     gas: parseInt(b.gasUsed, 16),
-    max: parseInt(b.gasLimit, 16),
     tx: b.transactions.length,
   });
   function chart() {
@@ -206,7 +215,7 @@
       d = Math.round((b.gas / Math.max(1, usual) - 1) * 100);
     $('s1').textContent = fmt(b.n);
     $('s2').textContent = fmt(b.tx);
-    $('s3').textContent = `${(b.gas / 1e6).toFixed(1)}M of ${(b.max / 1e6).toFixed(0)}M`;
+    $('s3').textContent = fmt(b.gas);
     $('s4').textContent =
       d === 0 ? 'About the same' : `${Math.abs(d)}% ${d > 0 ? 'more' : 'less'} gas`;
     $('stats').hidden = false;
@@ -218,10 +227,10 @@
         const b = tidy((await rpc(ask(1, 'latest'))).result);
         if (!recent.length)
           try {
-            // fill the chart once, with every fourth block before this one
+            // fill the chart once, with blocks about four seconds apart (40 blocks)
             const old = await rpc(
               Array.from({ length: 23 }, (_, i) =>
-                ask(i, '0x' + (b.n - 4 * (23 - i)).toString(16)),
+                ask(i, '0x' + (b.n - 40 * (23 - i)).toString(16)),
               ),
             );
             recent.push(
@@ -252,7 +261,7 @@
       } catch {
         $('live').hidden = true;
         if (!recent.length)
-          $('off').textContent = "The Ink node isn't answering right now. The page keeps trying.";
+          $('off').textContent = "The Robinhood Chain node isn't answering right now. The page keeps trying.";
       }
     setTimeout(pulse, 4000);
   }
@@ -774,15 +783,6 @@
       say($('copy'), 'Copied');
     } catch {
       prompt('Copy this link', u);
-    }
-  };
-  $('copyca').onclick = async () => {
-    const a = $('ca').textContent.trim();
-    try {
-      await navigator.clipboard.writeText(a);
-      say($('copyca'), 'Copied');
-    } catch {
-      prompt('Copy this address', a);
     }
   };
   if (!art) $('save').hidden = true;

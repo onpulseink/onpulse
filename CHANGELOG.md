@@ -1,5 +1,12 @@
 # Changelog
 
+## 28 December 2026, second update
+
+- Live data moved from Ink to Robinhood Chain, with a second node when the first doesn't answer
+- Chart bars link to the Robinhood Chain explorer
+- Gas is shown without a limit, because the limit on Robinhood Chain is not a useful comparison
+- Removed the $ONPULSE contract address
+
 ## 28 December 2026
 
 First public version, at https://onpulse.ink.

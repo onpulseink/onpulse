@@ -14,7 +14,7 @@ Open http://localhost:4173 and refresh after each change. Opening `index.html` s
 
 | To change | Edit |
 |---|---|
-| The Ink node | `RPC` in `js/main.js` |
+| The Robinhood Chain nodes | `RPC` in `js/main.js` |
 | Family names and descriptions | `KINDS` in `js/main.js` |
 | Time between requests | The `setTimeout(pulse, 4000)` call in `pulse` |
 | Ripple strength | `force` in `pulse` |

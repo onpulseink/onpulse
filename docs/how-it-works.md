@@ -2,7 +2,7 @@
 
 ## Reading the chain
 
-The page calls `eth_getBlockByNumber` on a public Ink RPC node and keeps four values from each block: its number, gas used, gas limit and transaction count.
+The page calls `eth_getBlockByNumber` on a public Robinhood Chain RPC node and keeps three values from each block: its number, gas used and transaction count. If the first node fails, it tries a second one.
 
 | Setting | Value |
 |---|---|
@@ -11,9 +11,9 @@ The page calls `eth_getBlockByNumber` on a public Ink RPC node and keeps four va
 | Blocks kept for the chart | 24 |
 | Paused when | the tab is hidden |
 
-On the first successful read the page also requests 23 earlier blocks, four apart, so the chart has something to show straight away. If that request fails, the chart fills up as new blocks arrive.
+On the first successful read the page also requests 23 earlier blocks, 40 apart (about four seconds), so the chart has something to show straight away. If that request fails, the chart fills up as new blocks arrive.
 
-Ink produces blocks faster than the page reads them, so it samples the chain. It does not show every block.
+Robinhood Chain produces blocks faster than the page reads them, so it samples the chain. It does not show every block.
 
 ## Turning gas into movement
 
