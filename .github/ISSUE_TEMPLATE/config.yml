@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Onpulse on X
+    url: https://x.com/Onpulseink
+    about: News and short questions
+  - name: Report a vulnerability
+    url: https://github.com/onpulseink/onpulse/security/advisories/new
+    about: Private, please don't use a public issue

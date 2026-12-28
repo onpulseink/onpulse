@@ -1,0 +1,14 @@
+name: Idea
+description: Suggest something for the site or the collection
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Sketches, references or anything else

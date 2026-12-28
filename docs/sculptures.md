@@ -12,12 +12,16 @@ Both move smoothly between 0 and 1 at different speeds, so neighbours look relat
 
 ## Coil, 1 to 80
 
+<img src="images/coil.jpg" width="320" alt="Coil 021">
+
 Two tubes wound around the same ring.
 
 - `A` sets the gap between the tubes
 - `B` sets how thick they are
 
 ## Drift, 81 to 160
+
+<img src="images/drift.jpg" width="320" alt="Drift 121">
 
 Five drops that keep merging and pulling apart.
 
@@ -26,12 +30,16 @@ Five drops that keep merging and pulling apart.
 
 ## Reef, 161 to 240
 
+<img src="images/reef.jpg" width="320" alt="Reef 201">
+
 A thin sheet folded through a ball, with holes right through it. The surface is a gyroid.
 
 - `A` sets how tightly it folds
 - `B` sets the thickness of the sheet
 
 ## Halo, 241 to 320
+
+<img src="images/halo.jpg" width="320" alt="Halo 281">
 
 Three rings on separate axes around a small core.
 
@@ -40,12 +48,16 @@ Three rings on separate axes around a small core.
 
 ## Bloom, 321 to 400
 
+<img src="images/bloom.jpg" width="320" alt="Bloom 361">
+
 Six deep folds wrapped around a sphere.
 
 - `A` sets how far the folds twist from top to bottom
 - `B` sets their depth
 
 ## Prism, 401 to 480
+
+<img src="images/prism.jpg" width="320" alt="Prism 441">
 
 A twisted square column with ridged sides.
 
