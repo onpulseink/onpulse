@@ -13,6 +13,7 @@ First public version, at https://onpulse.ink.
 - An opening in which a drop of ink unfolds into the first sculpture
 - Layouts for phones, tablets and desktop screens
 - Links to X and GitHub
+- Token status: $ONPULSE has not launched yet
 
 **The code**
 

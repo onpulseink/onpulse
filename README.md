@@ -170,6 +170,9 @@ The sculptures themselves are visual. Each one has its family, number and a shor
 **Is this an NFT collection?**
 Not at the moment. The sculptures exist as code on the site and nothing has been put on the chain.
 
+**What is $ONPULSE?**
+A community token we plan to launch on Ink. It gives no rights to the sculptures and no promise of profit, and you don't need it to use the site. Tokens like this can lose all of their value.
+
 **Is the movement really tied to Ink?**
 The ripples are. Each one is sized from the gas used in a real block, and every bar in the chart links to that block in the Ink explorer. The slow turning is there all the time.
 
@@ -206,7 +209,9 @@ Not decided yet:
 - [ ] Whether they will cost anything
 - [ ] The release date
 
-There is no Onpulse token or mint. Onpulse is an independent project and is not affiliated with Ink.
+**$ONPULSE has not launched yet.** There is no contract address. When there is one, it will be published at [onpulse.ink](https://onpulse.ink) and here. Until then, any token using our name isn't ours.
+
+Onpulse is an independent project and is not affiliated with Ink.
 
 ## Contributing
 
