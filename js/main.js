@@ -776,6 +776,15 @@
       prompt('Copy this link', u);
     }
   };
+  $('copyca').onclick = async () => {
+    const a = $('ca').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(a);
+      say($('copyca'), 'Copied');
+    } catch {
+      prompt('Copy this address', a);
+    }
+  };
   if (!art) $('save').hidden = true;
   $('save').onclick = () => {
     shot = (d) => {

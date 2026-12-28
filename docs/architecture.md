@@ -22,7 +22,7 @@ Both canvases are fixed to the screen. The page scrolls over them, and the scrip
 | `blocks` | Chart of recent blocks and four figures |
 | `six` | One picture per family |
 | `status` | What works and what is undecided |
-| `safe` | Token status and what the page never asks for |
+| `safe` | Token contract address and what the page never asks for |
 | `faq` | Questions |
 
 ## Main functions
